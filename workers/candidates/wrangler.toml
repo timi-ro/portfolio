@@ -1,0 +1,11 @@
+name = "candidates"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+# The candidates database's ID: the 32-character part of its Notion link
+NOTION_DATABASE_ID = "4398bda7152d813a9a8cfd60cffaa373"
+ALLOWED_ORIGINS = "https://fatemehrostami.dev,http://localhost:3000"
+
+# The Notion key is a secret, never stored here. Set it with:
+#   npx wrangler secret put NOTION_TOKEN

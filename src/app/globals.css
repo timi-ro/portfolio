@@ -126,3 +126,22 @@ body {
     animation: none;
   }
 }
+
+/* The "I'm hiring" ribbon: a soft shine passes along it every few seconds */
+.hiring-ribbon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: hiring-ribbon-shine 4.5s ease-in-out 1s infinite;
+}
+
+@keyframes hiring-ribbon-shine {
+  0%, 60% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hiring-ribbon::after { animation: none; display: none; }
+}

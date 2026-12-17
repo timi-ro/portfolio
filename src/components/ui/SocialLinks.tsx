@@ -9,7 +9,7 @@ interface SocialLinksProps {
   className?: string;
 }
 
-function LinkedInIcon({ className }: { className?: string }) {
+export function LinkedInIcon({ className }: { className?: string }) {
   return (
     <svg
       className={cn('w-6 h-6', className)}
@@ -21,7 +21,7 @@ function LinkedInIcon({ className }: { className?: string }) {
   );
 }
 
-function GitHubIcon({ className }: { className?: string }) {
+export function GitHubIcon({ className }: { className?: string }) {
   return (
     <svg
       className={cn('w-6 h-6', className)}
@@ -33,7 +33,7 @@ function GitHubIcon({ className }: { className?: string }) {
   );
 }
 
-function StackOverflowIcon({ className }: { className?: string }) {
+export function StackOverflowIcon({ className }: { className?: string }) {
   return (
     <svg
       className={cn('w-6 h-6', className)}
@@ -45,7 +45,7 @@ function StackOverflowIcon({ className }: { className?: string }) {
   );
 }
 
-function MediumIcon({ className }: { className?: string }) {
+export function MediumIcon({ className }: { className?: string }) {
   return (
     <svg
       className={cn('w-6 h-6', className)}
@@ -57,7 +57,7 @@ function MediumIcon({ className }: { className?: string }) {
   );
 }
 
-function EmailIcon({ className }: { className?: string }) {
+export function EmailIcon({ className }: { className?: string }) {
   return (
     <svg
       className={cn('w-6 h-6', className)}

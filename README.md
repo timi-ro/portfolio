@@ -44,6 +44,6 @@ npm start
 **Fatemeh Rostami**
 Backend Software Engineer
 
-- Email: frostami.1988@gmail.com
+- Email: hi@fatemehrostami.dev
 - LinkedIn: [linkedin.com/in/frostami](https://linkedin.com/in/frostami)
 - GitHub: [github.com/timi-ro](https://github.com/timi-ro)
