@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CandidateForm } from '@/components/ui/CandidateForm';
+import { pageMeta } from '@/data/seo';
 import { company, mustHaves, openRoles, positionTitle, type OpenRole } from '@/data/openRoles';
 
 // Hidden page: reachable only by its link. It's left out of the menu and the sitemap, and search
@@ -8,6 +9,11 @@ import { company, mustHaves, openRoles, positionTitle, type OpenRole } from '@/d
 export const metadata: Metadata = {
   title: "I'm hiring",
   description: 'Junior Software Engineer: English-speaking, based in Istanbul, hybrid remote.',
+  ...pageMeta({
+    path: '/join',
+    title: "I'm hiring | Fatemeh Rostami",
+    description: 'Junior Software Engineer: English-speaking, based in Istanbul, hybrid remote.',
+  }),
   robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
 };
 
