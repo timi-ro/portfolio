@@ -272,12 +272,15 @@ export function CatsOnTheLine() {
         }
       >
         {/* Her thought, in a neon cloud over her head. She faces left, so it leans that way, which
-            also keeps it on screen when she waits in the bottom-right corner. */}
+            also keeps it on screen when she waits in the bottom-right corner. It sits inside the
+            button, so while it's showing, clicking the cloud takes her up just like clicking her. */}
         <span
           className={cn(
-            'pointer-events-none absolute bottom-full -left-35.5 h-18 w-44 transition-opacity duration-300',
-            asking ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100',
-            climbing && 'opacity-0 group-hover:opacity-0'
+            'absolute bottom-full -left-35.5 h-18 w-44 transition-opacity duration-300',
+            asking
+              ? 'pointer-events-auto opacity-100'
+              : 'pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100',
+            climbing && 'pointer-events-none opacity-0 group-hover:opacity-0'
           )}
         >
           <svg
