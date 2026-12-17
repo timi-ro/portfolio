@@ -123,7 +123,7 @@ export function CandidateForm({ className }: CandidateFormProps) {
                   className="accent-[var(--accent-2)]"
                 />
                 <span>
-                  {r.label}
+                  {r.title}
                   <span className="ml-2 font-mono text-xs text-subtle">
                     {r.openings} {r.openings === 1 ? 'opening' : 'openings'}
                   </span>

@@ -48,7 +48,7 @@ function JobDetails({ role }: { role: OpenRole }) {
     <details className="group rounded-lg border border-line">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg px-5 py-4 text-ink transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
         <span>
-          <span className="font-medium">{role.label} job description</span>
+          <span className="font-medium">{role.title}</span>
           <span className="ml-2 font-mono text-xs text-subtle">
             {role.openings} {role.openings === 1 ? 'opening' : 'openings'}
           </span>
@@ -120,7 +120,7 @@ export default function JoinPage() {
       <div className="mt-8 flex flex-wrap items-baseline justify-between gap-2">
         <p className="text-xl font-medium text-ink">{positionTitle}</p>
         <span className="font-mono text-xs text-accent">
-          {totalOpenings} openings: {openRoles.map((r) => `${r.openings} ${r.label}${r.openings > 1 ? 's' : ''}`).join(', ')}
+          {totalOpenings} openings: {openRoles.map((r) => `${r.openings} ${r.label}`).join(', ')}
         </span>
       </div>
 
