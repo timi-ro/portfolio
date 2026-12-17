@@ -1,4 +1,5 @@
 import Script from 'next/script';
+import { ExternalLinkTracker } from './ExternalLinkTracker';
 
 export function GoogleAnalytics() {
   const GA_ID = 'G-Z2FKM0C22E';
@@ -17,6 +18,7 @@ export function GoogleAnalytics() {
           gtag('config', '${GA_ID}');
         `}
       </Script>
+      <ExternalLinkTracker />
     </>
   );
 }
