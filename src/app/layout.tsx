@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     default: "Fatemeh Rostami | Full-Stack Software Engineer",
     template: "%s | Fatemeh Rostami"
   },
-  description: "Full-stack software engineer at SCOREalytics, building product platforms end to end: component-based front ends, REST APIs, onboarding flows and integrations. Background in backend and data engineering with Laravel, Symfony and Snowflake. Based in Istanbul, Türkiye.",
+  description: "Lead software engineer at SCOREalytics, leading the AI pipeline for a legal regulatory-intelligence platform. Background in backend and data engineering with Laravel, Symfony and Snowflake. Based in Istanbul, Türkiye.",
   keywords: [
     "Fatemeh Rostami",
     "Full-Stack Software Engineer",
