@@ -7,10 +7,12 @@ import Contact from '@/components/sections/Contact';
 import Footer from '@/components/Footer';
 import { CodeRain } from '@/components/CodeRain';
 import { CatsOnTheLine } from '@/components/CatsOnTheLine';
+import { HiringRibbon } from '@/components/HiringRibbon';
 
 export default function Home() {
   return (
     <div className="px-6 md:px-12 lg:px-16 xl:px-20">
+      <HiringRibbon />
       <CodeRain />
       <CatsOnTheLine />
       <div className="lg:flex lg:gap-16 xl:gap-24">

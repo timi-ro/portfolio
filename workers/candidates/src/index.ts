@@ -15,6 +15,9 @@ const FILE_TYPES: Record<string, string> = {
   doc: 'application/msword',
   docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
 };
+// The tracks on the /join page. Must match the Role options in Notion and the titles in
+// src/data/openRoles.ts, so stray values can't add options to the database.
+const ROLES = ['Junior Software Engineer – Frontend', 'Junior Software Engineer – AI'];
 // Notion caps each piece of rich text at 2,000 characters
 const text = (value: string, max = 2000) => [{ type: 'text', text: { content: value.slice(0, max) } }];
 
@@ -48,13 +51,17 @@ const worker = {
     const location = field('location');
     const link = field('link');
     const note = field('message');
-    const role = field('role') || 'Junior Software Developer';
+    const role = field('role');
     const file = form.get('resume');
 
     if (!name || name.length > 100) return reply(400, { error: 'Please enter your name.' });
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return reply(400, { error: 'Please enter a valid email.' });
     if (!location) return reply(400, { error: 'Please tell us where you are based.' });
     if (link && !/^https?:\/\//i.test(link)) return reply(400, { error: 'Links should start with https://' });
+    if (!ROLES.includes(role)) return reply(400, { error: 'Please choose a track.' });
+    if (field('english') !== 'yes') return reply(400, { error: 'Please confirm you’re comfortable working in English.' });
+    if (field('istanbul') !== 'yes')
+      return reply(400, { error: 'Please confirm you live in Istanbul and can meet the team every two weeks.' });
     if (field('consent') !== 'yes') return reply(400, { error: 'Please agree to how your details are used.' });
     if (!(file instanceof File) || file.size === 0) return reply(400, { error: 'Please attach your résumé.' });
     const ext = file.name.split('.').pop()?.toLowerCase() ?? '';
@@ -87,10 +94,14 @@ const worker = {
       const properties: Record<string, unknown> = {
         Name: { title: text(name, 100) },
         Email: { email },
-        Role: { select: { name: role.slice(0, 100) } },
+        Role: { select: { name: role } },
         Location: { rich_text: text(location, 100) },
         Résumé: { files: [{ type: 'file_upload', file_upload: { id: uploadId }, name: safeName }] },
         Status: { select: { name: 'New' } },
+        // All three are required above, so a saved application has every one of them confirmed
+        English: { checkbox: true },
+        Istanbul: { checkbox: true },
+        Consent: { checkbox: true },
       };
       if (link) properties.Link = { url: link.slice(0, 2000) };
       if (note) properties.Note = { rich_text: text(note) };

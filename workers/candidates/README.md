@@ -19,6 +19,12 @@ a Notion key secret.
    | Résumé | Files & media |
    | Note | Text |
    | Status | Select |
+   | English | Checkbox |
+   | Istanbul | Checkbox |
+   | Consent | Checkbox |
+
+   Role's options must match `ROLES` in `src/index.ts` and the titles in `src/data/openRoles.ts`:
+   "Junior Software Engineer – Frontend" and "Junior Software Engineer – AI".
 
    "Created time" is worth adding too, to see when each application arrived.
 

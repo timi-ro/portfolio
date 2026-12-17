@@ -89,7 +89,7 @@ export function CandidateForm({ className }: CandidateFormProps) {
         <input type="hidden" name="role" value={roleTitle} />
       ) : (
         <fieldset disabled={sending}>
-          <legend className={labelStyles}>Which role are you applying for?</legend>
+          <legend className={labelStyles}>Which track are you applying for?</legend>
           <div className="grid gap-3 sm:grid-cols-2">
             {openRoles.map((r) => (
               <label
@@ -108,7 +108,12 @@ export function CandidateForm({ className }: CandidateFormProps) {
                   required
                   className="accent-[var(--accent-2)]"
                 />
-                {r.title}
+                <span>
+                  {r.label}
+                  <span className="ml-2 font-mono text-xs text-subtle">
+                    {r.openings} {r.openings === 1 ? 'opening' : 'openings'}
+                  </span>
+                </span>
               </label>
             ))}
           </div>
@@ -129,12 +134,12 @@ export function CandidateForm({ className }: CandidateFormProps) {
 
         <div className="grid gap-6 sm:grid-cols-2">
           <div>
-            <label htmlFor="cand-location" className={labelStyles}>Where are you based?</label>
+            <label htmlFor="cand-location" className={labelStyles}>Where in Istanbul do you live?</label>
             <input
               id="cand-location"
               type="text"
               name="location"
-              placeholder="City, country"
+              placeholder="District, e.g. Kadıköy"
               maxLength={100}
               required
               className={inputStyles}
@@ -174,6 +179,18 @@ export function CandidateForm({ className }: CandidateFormProps) {
           </label>
           <textarea id="cand-note" name="message" rows={5} maxLength={2000} className={cn(inputStyles, 'resize-none')} />
         </div>
+
+        <fieldset className="space-y-3">
+          <legend className={labelStyles}>Before you apply, please confirm</legend>
+          <label className="flex items-start gap-3 text-sm text-muted">
+            <input type="checkbox" name="english" value="yes" required className="mt-1 accent-[var(--accent-2)]" />
+            I&apos;m comfortable working in English every day, spoken and written.
+          </label>
+          <label className="flex items-start gap-3 text-sm text-muted">
+            <input type="checkbox" name="istanbul" value="yes" required className="mt-1 accent-[var(--accent-2)]" />
+            I live in Istanbul and can meet the team in person every two weeks.
+          </label>
+        </fieldset>
 
         <label className="flex items-start gap-3 text-sm text-muted">
           <input type="checkbox" name="consent" value="yes" required className="mt-1 accent-[var(--accent-2)]" />
