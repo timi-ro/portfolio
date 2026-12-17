@@ -130,8 +130,8 @@ const aiJob: JobDescription = {
 };
 
 export const openRoles: OpenRole[] = [
-  { id: 'frontend', label: 'Frontend', title: 'Junior Software Engineer – Frontend', openings: 2, job: frontendJob },
-  { id: 'ai', label: 'AI', title: 'Junior Software Engineer – AI', openings: 1, job: aiJob },
+  { id: 'frontend', label: 'Frontend Engineer', title: 'Junior Software Engineer – Frontend', openings: 2, job: frontendJob },
+  { id: 'ai', label: 'AI Engineer', title: 'Junior Software Engineer – AI', openings: 1, job: aiJob },
 ];
 
 // The candidates Worker (workers/candidates), which files each application in Notion. Fill this

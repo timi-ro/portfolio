@@ -120,7 +120,7 @@ export default function JoinPage() {
       <div className="mt-8 flex flex-wrap items-baseline justify-between gap-2">
         <p className="text-xl font-medium text-ink">{positionTitle}</p>
         <span className="font-mono text-xs text-accent">
-          {totalOpenings} openings: {openRoles.map((r) => `${r.openings} ${r.label}`).join(', ')}
+          {totalOpenings} openings: {openRoles.map((r) => `${r.openings} ${r.label}${r.openings > 1 ? 's' : ''}`).join(', ')}
         </span>
       </div>
 
