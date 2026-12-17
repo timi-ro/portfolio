@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Newsreader } from "next/font/google";
 import { StructuredData } from "@/components/StructuredData";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
+import { pageMeta } from "@/data/seo";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -25,7 +26,8 @@ export const metadata: Metadata = {
     default: "Fatemeh Rostami | Full-Stack Software Engineer",
     template: "%s | Fatemeh Rostami"
   },
-  description: "Lead software engineer at SCOREalytics, leading the AI pipeline for a legal regulatory-intelligence platform. Background in backend and data engineering with Laravel, Symfony and Snowflake. Based in Istanbul, Türkiye.",
+  // Kept under ~160 characters so Google shows it whole
+  description: "Lead software engineer at SCOREalytics, building the AI pipeline for a legal regulatory-intelligence platform. Backend and data engineering, based in Istanbul.",
   keywords: [
     "Fatemeh Rostami",
     "Full-Stack Software Engineer",
@@ -55,32 +57,13 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "https://fatemehrostami.dev",
+  // Canonical URL, Open Graph and Twitter card. The preview text is kept under ~125 characters so
+  // LinkedIn, Slack and X show it whole.
+  ...pageMeta({
+    path: "/",
     title: "Fatemeh Rostami | Full-Stack Software Engineer",
-    description: "Full-stack software engineer building product platforms end to end, from the data model and API to the interface customers use every day.",
-    siteName: "Fatemeh Rostami Portfolio",
-    images: [
-      {
-        url: "https://fatemehrostami.dev/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Fatemeh Rostami - Software Engineer",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Fatemeh Rostami | Full-Stack Software Engineer",
-    description: "Full-stack software engineer building product platforms end to end, from the data model and API to the interface customers use every day.",
-    images: ["https://fatemehrostami.dev/og-image.jpg"],
-    creator: "@frostami",
-  },
+    description: "Full-stack engineer building product platforms end to end, from the data model and API to the interface customers use.",
+  }),
   robots: {
     index: true,
     follow: true,
@@ -119,7 +102,6 @@ export default function RootLayout({
         <meta name="google-site-verification" content="Qzn0I0oP3C5_8t4BW0v5sNogzdlqXvAr03GRdrxMZlQ" />
         <GoogleAnalytics />
         <StructuredData />
-        <meta property="og:logo" content="https://fatemehrostami.dev/og-image.jpg" />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} antialiased`}

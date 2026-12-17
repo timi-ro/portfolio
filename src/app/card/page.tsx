@@ -1,13 +1,19 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { card, SITE_URL } from '@/data/card';
+import { pageMeta } from '@/data/seo';
 import { ShowQr } from '@/components/ui/ShowQr';
 import { EmailIcon, GitHubIcon, LinkedInIcon, MediumIcon, StackOverflowIcon } from '@/components/ui/SocialLinks';
 
 // The virtual business card the QR code opens: made for a phone held out at an event
+const cardTitle = `${card.name} · ${card.title}`;
+const cardDescription = `${card.title} at ${card.company}. Links, contact details and open roles.`;
+
 export const metadata: Metadata = {
-  title: `${card.name} · ${card.title}`,
-  description: `${card.title} at ${card.company}. Links, contact details and open roles.`,
+  // absolute: the name is already in it, so skip the layout's "| Fatemeh Rostami" suffix
+  title: { absolute: cardTitle },
+  description: cardDescription,
+  ...pageMeta({ path: '/card', title: cardTitle, description: cardDescription }),
 };
 
 function GlobeIcon({ className }: { className?: string }) {
