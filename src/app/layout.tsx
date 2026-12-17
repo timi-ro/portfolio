@@ -22,13 +22,13 @@ const newsreader = Newsreader({
 export const metadata: Metadata = {
   metadataBase: new URL("https://fatemehrostami.dev"),
   title: {
-    default: "Fatemeh Rostami | Full-Stack Software Engineer",
+    default: "Fatemeh Rostami | Lead Software Engineer",
     template: "%s | Fatemeh Rostami"
   },
   description: "Lead software engineer at SCOREalytics, leading the AI pipeline for a legal regulatory-intelligence platform. Background in backend and data engineering with Laravel, Symfony and Snowflake. Based in Istanbul, Türkiye.",
   keywords: [
     "Fatemeh Rostami",
-    "Full-Stack Software Engineer",
+    "Lead Software Engineer",
     "Backend Engineer",
     "SCOREalytics",
     "REST API",
@@ -62,23 +62,23 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://fatemehrostami.dev",
-    title: "Fatemeh Rostami | Full-Stack Software Engineer",
-    description: "Full-stack software engineer building product platforms end to end, from the data model and API to the interface customers use every day.",
+    title: "Fatemeh Rostami | Lead Software Engineer",
+    description: "Lead software engineer at SCOREalytics, leading the AI pipeline for a legal regulatory-intelligence platform. Based in Istanbul, Türkiye.",
     siteName: "Fatemeh Rostami Portfolio",
     images: [
       {
-        url: "https://fatemehrostami.dev/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Fatemeh Rostami - Software Engineer",
+        url: "https://fatemehrostami.dev/og-image.jpg?v=2",
+        width: 1774,
+        height: 887,
+        alt: "Fatemeh Rostami, Lead Software Engineer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Fatemeh Rostami | Full-Stack Software Engineer",
-    description: "Full-stack software engineer building product platforms end to end, from the data model and API to the interface customers use every day.",
-    images: ["https://fatemehrostami.dev/og-image.jpg"],
+    title: "Fatemeh Rostami | Lead Software Engineer",
+    description: "Lead software engineer at SCOREalytics, leading the AI pipeline for a legal regulatory-intelligence platform. Based in Istanbul, Türkiye.",
+    images: ["https://fatemehrostami.dev/og-image.jpg?v=2"],
     creator: "@frostami",
   },
   robots: {
@@ -119,7 +119,7 @@ export default function RootLayout({
         <meta name="google-site-verification" content="Qzn0I0oP3C5_8t4BW0v5sNogzdlqXvAr03GRdrxMZlQ" />
         <GoogleAnalytics />
         <StructuredData />
-        <meta property="og:logo" content="https://fatemehrostami.dev/og-image.jpg" />
+        <meta property="og:logo" content="https://fatemehrostami.dev/og-image.jpg?v=2" />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} antialiased`}
