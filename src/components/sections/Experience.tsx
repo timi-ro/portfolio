@@ -132,12 +132,6 @@ export default function Experience() {
                   aria-label={`${exp.company}. ${nextLabel}`}
                   className="group absolute left-1/2 top-0 flex h-6 w-6 -translate-x-1/2 cursor-pointer items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
-                  {isCurrent && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute h-3 w-3 animate-ping rounded-full bg-accent opacity-40 motion-reduce:hidden"
-                    />
-                  )}
                   <span
                     aria-hidden="true"
                     className={cn(

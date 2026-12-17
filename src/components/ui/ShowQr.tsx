@@ -24,7 +24,7 @@ export function ShowQr({ url }: { url: string }) {
         ref={dialogRef}
         onClick={() => dialogRef.current?.close()}
         aria-label="QR code for this card"
-        className="m-auto w-[min(88vw,26rem)] rounded-2xl bg-white p-6 text-center text-black shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+        className="m-auto w-[min(88vw,26rem)] rounded-lg bg-white p-6 text-center text-black shadow-lg backdrop:bg-black/70 backdrop:backdrop-blur-sm"
       >
         {/* eslint-disable-next-line @next/next/no-img-element -- a static SVG, nothing to optimise */}
         <img src="/card-qr.svg" alt={`QR code linking to ${url}`} className="mx-auto aspect-square w-full" />

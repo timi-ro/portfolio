@@ -222,7 +222,7 @@ export function CodeRain() {
         onClick={toggle}
         aria-pressed={enabled}
         title={enabled ? 'Turn off the code rain' : 'Turn on the code rain'}
-        className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] right-4 z-20 rounded-full border border-line bg-surface/90 px-3 py-1.5 font-mono text-xs text-muted shadow-sm backdrop-blur transition-colors hover:border-accent hover:text-accent print:hidden"
+        className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] right-4 z-20 rounded-full border border-line bg-surface px-3 py-1.5 font-mono text-xs text-muted transition-colors hover:border-accent hover:text-accent print:hidden"
       >
         {enabled ? 'rain.stop()' : 'rain.start()'}
       </button>
