@@ -47,7 +47,7 @@ export default function Navigation() {
               >
                 <span
                   className={cn(
-                    'h-px transition-all duration-200',
+                    'h-px transition-[width,background-color] duration-200',
                     isActive ? 'w-16 bg-accent-2' : 'w-8 bg-subtle group-hover:w-16 group-hover:bg-accent-2'
                   )}
                 />

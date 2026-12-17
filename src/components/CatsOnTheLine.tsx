@@ -228,7 +228,7 @@ export function CatsOnTheLine() {
         aria-hidden="true"
         viewBox="0 0 24 24"
         className={cn(
-          'pointer-events-none z-20 drop-shadow-[0_0_4px_var(--cat-heart)] transition-all duration-700 ease-out motion-reduce:transition-none',
+          'pointer-events-none z-20 drop-shadow-[0_0_4px_var(--cat-heart)] transition-[opacity,translate] duration-700 ease-out motion-reduce:transition-none',
           placement,
           reunited ? '-translate-y-2.5 opacity-100' : 'translate-y-0 opacity-0'
         )}

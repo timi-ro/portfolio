@@ -135,7 +135,7 @@ export default function Experience() {
                   <span
                     aria-hidden="true"
                     className={cn(
-                      'relative h-3 w-3 rounded-full border-2 transition-all duration-300 group-hover:scale-125 motion-reduce:transition-none',
+                      'relative h-3 w-3 rounded-full border-2 transition-[scale,background-color,border-color,box-shadow] duration-300 group-hover:scale-125 motion-reduce:transition-none',
                       // Only current roles are solid; the role being read gets a ring instead
                       isCurrent ? 'border-accent bg-accent' : 'bg-paper',
                       !isCurrent && (isPassed ? 'border-accent' : 'border-subtle'),
@@ -154,7 +154,7 @@ export default function Experience() {
               {/* Dates: above the content on mobile, right of the rail from sm up */}
               <div
                 className={cn(
-                  'col-start-2 pb-3 transition-all duration-700 ease-out motion-reduce:transition-none sm:col-start-3 sm:row-start-1 sm:pb-0',
+                  'col-start-2 pb-3 transition-[opacity,translate] duration-700 ease-out motion-reduce:transition-none sm:col-start-3 sm:row-start-1 sm:pb-0',
                   isRevealed ? 'translate-x-0 opacity-100' : 'translate-x-3 opacity-0'
                 )}
               >
@@ -186,7 +186,7 @@ export default function Experience() {
 
               <div
                 className={cn(
-                  'col-start-2 transition-all duration-700 ease-out motion-reduce:transition-none sm:col-start-1 sm:row-start-1',
+                  'col-start-2 transition-[opacity,translate] duration-700 ease-out motion-reduce:transition-none sm:col-start-1 sm:row-start-1',
                   isRevealed ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
                 )}
               >
