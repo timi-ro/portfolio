@@ -7,37 +7,37 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     {
-      url: '/',
+      url: 'https://fatemehrostami.dev/',
       lastModified,
       changeFrequency: 'monthly',
       priority: 1,
     },
     {
-      url: '/#about',
+      url: 'https://fatemehrostami.dev/#about',
       lastModified,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
-      url: '/#experience',
+      url: 'https://fatemehrostami.dev/#experience',
       lastModified,
       changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
-      url: '/#skills',
+      url: 'https://fatemehrostami.dev/#skills',
       lastModified,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
-      url: '/#off-the-clock',
+      url: 'https://fatemehrostami.dev/#off-the-clock',
       lastModified,
       changeFrequency: 'yearly',
       priority: 0.5,
     },
     {
-      url: '/#contact',
+      url: 'https://fatemehrostami.dev/#contact',
       lastModified,
       changeFrequency: 'yearly',
       priority: 0.6,

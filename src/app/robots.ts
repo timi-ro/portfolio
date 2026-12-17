@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/api/', '/private/'],
     },
-    sitemap: '/sitemap.xml',
+    sitemap: 'https://fatemehrostami.dev/sitemap.xml',
   };
 }

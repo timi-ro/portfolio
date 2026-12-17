@@ -20,6 +20,7 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://fatemehrostami.dev"),
   title: {
     default: "Fatemeh Rostami | Full-Stack Software Engineer",
     template: "%s | Fatemeh Rostami"
@@ -60,13 +61,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://timi-ro.github.io/portfolio",
+    url: "https://fatemehrostami.dev",
     title: "Fatemeh Rostami | Full-Stack Software Engineer",
     description: "Full-stack software engineer building product platforms end to end, from the data model and API to the interface customers use every day.",
     siteName: "Fatemeh Rostami Portfolio",
     images: [
       {
-        url: "https://timi-ro.github.io/portfolio/og-image.jpg",
+        url: "https://fatemehrostami.dev/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "Fatemeh Rostami - Software Engineer",
@@ -77,7 +78,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Fatemeh Rostami | Full-Stack Software Engineer",
     description: "Full-stack software engineer building product platforms end to end, from the data model and API to the interface customers use every day.",
-    images: ["https://timi-ro.github.io/portfolio/og-image.jpg"],
+    images: ["https://fatemehrostami.dev/og-image.jpg"],
     creator: "@frostami",
   },
   robots: {
@@ -93,12 +94,12 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "https://timi-ro.github.io/portfolio/favicon.ico", sizes: "any" },
-      { url: "https://timi-ro.github.io/portfolio/favicon-32x32.png", type: "image/png", sizes: "32x32" },
-      { url: "https://timi-ro.github.io/portfolio/favicon-16x16.png", type: "image/png", sizes: "16x16" },
+      { url: "https://fatemehrostami.dev/favicon.ico", sizes: "any" },
+      { url: "https://fatemehrostami.dev/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+      { url: "https://fatemehrostami.dev/favicon-16x16.png", type: "image/png", sizes: "16x16" },
     ],
-    shortcut: "https://timi-ro.github.io/portfolio/favicon.ico",
-    apple: "https://timi-ro.github.io/portfolio/apple-touch-icon.jpg",
+    shortcut: "https://fatemehrostami.dev/favicon.ico",
+    apple: "https://fatemehrostami.dev/apple-touch-icon.jpg",
   },
   verification: {
     // Add your verification codes here after deployment
@@ -118,7 +119,7 @@ export default function RootLayout({
         <meta name="google-site-verification" content="Qzn0I0oP3C5_8t4BW0v5sNogzdlqXvAr03GRdrxMZlQ" />
         <GoogleAnalytics />
         <StructuredData />
-        <meta property="og:logo" content="https://timi-ro.github.io/portfolio/og-image.jpg" />
+        <meta property="og:logo" content="https://fatemehrostami.dev/og-image.jpg" />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} antialiased`}
