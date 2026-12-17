@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { CANDIDATES_ENDPOINT, openRoles } from '@/data/openRoles';
 import { cn } from '@/lib/utils';
+import { trackEvent } from '@/lib/analytics';
 
 // Sends the application to the candidates Worker, which adds it to a Notion database with the
 // résumé attached. Everything happens on this page: no redirects and no third-party form.
@@ -55,6 +56,8 @@ export function CandidateForm({ className }: CandidateFormProps) {
       });
       const result = (await response.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
       if (response.ok && result?.ok) {
+        // Only the track goes to GA, never anything the candidate typed
+        trackEvent('join_submit', { role: String(data.get('role') ?? '') });
         setStatus('sent');
         return;
       }
