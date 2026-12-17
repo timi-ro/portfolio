@@ -51,8 +51,6 @@ export default function CardPage() {
       <div className="w-full max-w-sm">
         {/* The card itself */}
         <section className="relative overflow-hidden rounded-2xl border border-line bg-surface px-6 pb-6 pt-8 shadow-[0_0_0_1px_var(--line),0_20px_60px_-30px_var(--accent-2)]">
-          <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-accent via-accent-2 to-accent" />
-
           <div>
             <h1 className="font-serif text-4xl font-normal leading-tight tracking-tight text-ink">{card.name}</h1>
             <p className="mt-2 text-[15px] font-medium text-ink">{card.title}</p>

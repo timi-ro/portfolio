@@ -167,7 +167,7 @@ export default function Experience() {
                 <p
                   className={cn(
                     'font-serif text-4xl leading-none tracking-tight transition-colors duration-500 sm:-mt-1 sm:text-5xl',
-                    isActive ? 'bg-linear-to-r from-accent to-accent-2 bg-clip-text text-transparent' : 'text-subtle/35'
+                    isActive ? 'text-accent' : 'text-subtle/35'
                   )}
                 >
                   {startYear}
