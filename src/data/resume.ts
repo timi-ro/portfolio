@@ -3,7 +3,7 @@ import { Resume } from '@/types';
 export const resume: Resume = {
   personalInfo: {
     name: 'Fatemeh Rostami',
-    role: 'Full-Stack Software Engineer',
+    role: 'Lead Software Engineer',
     intro: 'I build product platforms end to end, from the data model and API to the interface customers use every day.',
     statement: 'Just having a job is not enough! I always look for opportunities where I can contribute meaningfully, continue learning, and grow alongside the people I work with.',
     about: [
