@@ -154,7 +154,7 @@ export const resume: Resume = {
         },
         {
           title: 'Used AI tools to ship faster.',
-          detail: 'Leveraged AI-powered development tools (Cursor, Claude Code) to maximize output and accelerate delivery.',
+          detail: 'Used Cursor and Claude Code in day-to-day development.',
         },
       ],
       technologies: [

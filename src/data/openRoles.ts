@@ -102,11 +102,11 @@ const frontendJob: JobDescription = {
 // Draft: written for this page, not from a company job description
 const aiJob: JobDescription = {
   role: [
-    'AI agents are at the heart of our product: they help customers make sense of changing laws and regulations, and produce the deliverables they rely on. You’ll focus on the AI agent, improving how it reasons, what it produces and how reliable its answers are, working alongside the engineers who run our AI pipeline and LLM infrastructure.',
+    'Our AI agents help customers make sense of changing laws and regulations, and write the deliverables they rely on. You’ll focus on the AI agent, improving how it reasons, what it produces and how reliable its answers are, working alongside the engineers who run our AI pipeline and LLM infrastructure.',
     `${earlyCareer} What matters most is a solid programming foundation, real curiosity about how large language models behave, and a willingness to learn.`,
   ],
   responsibilities: [
-    'Build and improve the AI agent at the heart of the product.',
+    'Build and improve the AI agent behind our customer deliverables.',
     'Write, test and refine the prompts and instructions the agent follows.',
     'Check the agent’s answers for accuracy and consistency, and help build ways to measure them.',
     'Develop the templates the agent uses for customer deliverables, together with the frontend engineers.',
