@@ -57,7 +57,9 @@ const worker = {
     if (!name || name.length > 100) return reply(400, { error: 'Please enter your name.' });
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return reply(400, { error: 'Please enter a valid email.' });
     if (!location) return reply(400, { error: 'Please tell us where you are based.' });
-    if (link && !/^https?:\/\//i.test(link)) return reply(400, { error: 'Links should start with https://' });
+    if (!link) return reply(400, { error: 'Please add a LinkedIn, GitHub or portfolio link.' });
+    if (!/^https?:\/\//i.test(link)) return reply(400, { error: 'Links should start with https://' });
+    if (note.length < 30) return reply(400, { error: 'Please tell us a bit about yourself, in at least 30 characters.' });
     if (!ROLES.includes(role)) return reply(400, { error: 'Please choose a track.' });
     if (field('english') !== 'yes') return reply(400, { error: 'Please confirm you’re comfortable working in English.' });
     if (field('istanbul') !== 'yes')
@@ -103,8 +105,8 @@ const worker = {
         Istanbul: { checkbox: true },
         Consent: { checkbox: true },
       };
-      if (link) properties.Link = { url: link.slice(0, 2000) };
-      if (note) properties.Note = { rich_text: text(note) };
+      properties.Link = { url: link.slice(0, 2000) };
+      properties.Note = { rich_text: text(note) };
 
       const page = await notion('/pages', {
         method: 'POST',

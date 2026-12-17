@@ -12,6 +12,14 @@ const TIMEOUT_MS = 60000;
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
+// Marks a required field. The inputs themselves carry `required`, so screen readers announce it.
+const Req = () => (
+  <span aria-hidden="true" className="ml-0.5 text-accent-2">
+    *
+  </span>
+);
+const NOTE_MIN = 30;
+
 interface CandidateFormProps {
   className?: string;
 }
@@ -87,12 +95,15 @@ export function CandidateForm({ className }: CandidateFormProps) {
     <form onSubmit={handleSubmit} className={cn('space-y-6', className)}>
       {/* Honeypot for spam protection: hidden from people and screen readers */}
       <input type="text" name="website" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      <p className="text-sm text-subtle">
+        All fields are required <Req />
+      </p>
 
       {openRoles.length === 1 ? (
         <input type="hidden" name="role" value={roleTitle} />
       ) : (
         <fieldset disabled={sending}>
-          <legend className={labelStyles}>Which track are you applying for?</legend>
+          <legend className={labelStyles}>Which track are you applying for?<Req /></legend>
           <div className="grid gap-3 sm:grid-cols-2">
             {openRoles.map((r) => (
               <label
@@ -126,18 +137,18 @@ export function CandidateForm({ className }: CandidateFormProps) {
       <fieldset disabled={sending} className="space-y-6">
         <div className="grid gap-6 sm:grid-cols-2">
           <div>
-            <label htmlFor="cand-name" className={labelStyles}>Full name</label>
+            <label htmlFor="cand-name" className={labelStyles}>Full name<Req /></label>
             <input id="cand-name" type="text" name="name" autoComplete="name" maxLength={100} required className={inputStyles} />
           </div>
           <div>
-            <label htmlFor="cand-email" className={labelStyles}>Email</label>
+            <label htmlFor="cand-email" className={labelStyles}>Email<Req /></label>
             <input id="cand-email" type="email" name="email" autoComplete="email" required className={inputStyles} />
           </div>
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2">
           <div>
-            <label htmlFor="cand-location" className={labelStyles}>Where in Istanbul do you live?</label>
+            <label htmlFor="cand-location" className={labelStyles}>Where in Istanbul do you live?<Req /></label>
             <input
               id="cand-location"
               type="text"
@@ -150,14 +161,14 @@ export function CandidateForm({ className }: CandidateFormProps) {
           </div>
           <div>
             <label htmlFor="cand-link" className={labelStyles}>
-              LinkedIn, GitHub or portfolio <span className="font-normal text-subtle">(optional)</span>
+              LinkedIn, GitHub or portfolio<Req />
             </label>
-            <input id="cand-link" type="url" name="link" placeholder="https://" className={inputStyles} />
+            <input id="cand-link" type="url" name="link" placeholder="https://" required className={inputStyles} />
           </div>
         </div>
 
         <div>
-          <label htmlFor="cand-cv" className={labelStyles}>Résumé</label>
+          <label htmlFor="cand-cv" className={labelStyles}>Résumé<Req /></label>
           <input
             id="cand-cv"
             type="file"
@@ -178,13 +189,25 @@ export function CandidateForm({ className }: CandidateFormProps) {
 
         <div>
           <label htmlFor="cand-note" className={labelStyles}>
-            Anything you&apos;d like me to know? <span className="font-normal text-subtle">(optional)</span>
+            Tell me a bit about yourself and why this role interests you<Req />
           </label>
-          <textarea id="cand-note" name="message" rows={5} maxLength={2000} className={cn(inputStyles, 'resize-none')} />
+          <textarea
+            id="cand-note"
+            name="message"
+            rows={5}
+            minLength={NOTE_MIN}
+            maxLength={2000}
+            required
+            aria-describedby="cand-note-hint"
+            className={cn(inputStyles, 'resize-none')}
+          />
+          <p id="cand-note-hint" className="mt-2 text-sm text-subtle">
+            A few sentences, at least {NOTE_MIN} characters.
+          </p>
         </div>
 
         <fieldset className="space-y-3">
-          <legend className={labelStyles}>Before you apply, please confirm</legend>
+          <legend className={labelStyles}>Before you apply, please confirm<Req /></legend>
           <label className="flex items-start gap-3 text-sm text-muted">
             <input type="checkbox" name="english" value="yes" required className="mt-1 accent-[var(--accent-2)]" />
             I&apos;m comfortable working in English every day, spoken and written.
@@ -197,7 +220,9 @@ export function CandidateForm({ className }: CandidateFormProps) {
 
         <label className="flex items-start gap-3 text-sm text-muted">
           <input type="checkbox" name="consent" value="yes" required className="mt-1 accent-[var(--accent-2)]" />
-          I agree that my details and résumé are used only to assess my application.
+          <span>
+            I agree that my details and résumé are used only to assess my application.<Req />
+          </span>
         </label>
       </fieldset>
 

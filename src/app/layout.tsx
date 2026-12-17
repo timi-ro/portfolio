@@ -23,14 +23,14 @@ const newsreader = Newsreader({
 export const metadata: Metadata = {
   metadataBase: new URL("https://fatemehrostami.dev"),
   title: {
-    default: "Fatemeh Rostami | Full-Stack Software Engineer",
+    default: "Fatemeh Rostami | Lead Software Engineer",
     template: "%s | Fatemeh Rostami"
   },
   // Kept under ~160 characters so Google shows it whole
   description: "Lead software engineer at SCOREalytics, building the AI pipeline for a legal regulatory-intelligence platform. Backend and data engineering, based in Istanbul.",
   keywords: [
     "Fatemeh Rostami",
-    "Full-Stack Software Engineer",
+    "Lead Software Engineer",
     "Backend Engineer",
     "SCOREalytics",
     "REST API",
@@ -61,8 +61,8 @@ export const metadata: Metadata = {
   // LinkedIn, Slack and X show it whole.
   ...pageMeta({
     path: "/",
-    title: "Fatemeh Rostami | Full-Stack Software Engineer",
-    description: "Full-stack engineer building product platforms end to end, from the data model and API to the interface customers use.",
+    title: "Fatemeh Rostami | Lead Software Engineer",
+    description: "Istanbul-based lead software engineer at SCOREalytics, leading the AI pipeline for a legal regulatory-intelligence platform.",
   }),
   robots: {
     index: true,
