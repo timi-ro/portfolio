@@ -27,14 +27,6 @@ function BuildingIcon({ className }: { className?: string }) {
   );
 }
 
-function SparkIcon({ className }: { className?: string }) {
-  return (
-    <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z" />
-    </svg>
-  );
-}
-
 export default function CardPage() {
   const links = [
     { label: 'Email', detail: card.email, href: `mailto:${card.email}`, Icon: EmailIcon },
@@ -50,7 +42,7 @@ export default function CardPage() {
     <main className="flex min-h-svh items-center justify-center px-5 py-10">
       <div className="w-full max-w-sm">
         {/* The card itself */}
-        <section className="relative overflow-hidden rounded-2xl border border-line bg-surface px-6 pb-6 pt-8">
+        <section className="relative overflow-hidden rounded-lg border border-line bg-surface px-6 pb-6 pt-8">
           <div>
             <h1 className="font-serif text-4xl font-normal leading-tight tracking-tight text-ink">{card.name}</h1>
             <p className="mt-2 text-[15px] font-medium text-ink">{card.title}</p>
@@ -105,7 +97,6 @@ export default function CardPage() {
             href="/join"
             className="mt-5 flex items-center gap-3 rounded-lg border border-accent-2/50 bg-accent-soft/40 px-4 py-3 transition-colors hover:border-accent-2"
           >
-            <SparkIcon className="h-5 w-5 shrink-0 text-accent-2" />
             <span className="flex-1">
               <span className="block text-[15px] font-medium text-ink">I&apos;m hiring</span>
               <span className="block text-xs text-muted">Junior software engineers in Istanbul</span>
