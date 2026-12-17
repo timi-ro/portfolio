@@ -1,6 +1,7 @@
 import { resume } from '@/data/resume';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Reveal } from '@/components/ui/Reveal';
+import Link from 'next/link';
 import { ContactForm } from '@/components/ui/ContactForm';
 
 export default function Contact() {
@@ -23,6 +24,13 @@ export default function Contact() {
 
       <Reveal delay={0.1}>
         <ContactForm className="mt-10" />
+        <p className="mt-8 border-t border-line pt-6 text-[15px] text-muted">
+          Want my details on your phone?{' '}
+          <Link href="/card" className="font-medium text-accent hover:underline underline-offset-4">
+            Open my business card
+          </Link>{' '}
+          to save my contact or scan the QR code.
+        </p>
       </Reveal>
     </section>
   );

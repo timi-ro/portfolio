@@ -1,11 +1,13 @@
 import Link from 'next/link';
 
 // A diagonal ribbon across the top-left corner of the home page, pointing to the open roles on
-// /join. It sits in the page (so it scrolls away), glows in the site's second accent, and a soft
-// shine passes along it now and then. The top-right corner is left to the cats on small screens.
+// /join. On desktop it's pinned to the screen, over the sidebar that never scrolls; on smaller
+// screens it stays at the top of the page, where pinning it would cover the sticky section
+// headings. It glows in the site's second accent, and a soft shine passes along it now and then.
+// The top-right corner is left to the cats on small screens.
 export function HiringRibbon() {
   return (
-    <div className="pointer-events-none absolute left-0 top-0 z-30 h-28 w-28 overflow-hidden print:hidden">
+    <div className="pointer-events-none absolute left-0 top-0 z-30 lg:fixed h-28 w-28 overflow-hidden print:hidden">
       <Link
         href="/join"
         aria-label="I'm hiring: see the open roles"
